@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+*.jsonl
+# 가릴 이름·값이 그대로 적혀 있으므로 올리지 않는다
+masklist.py
