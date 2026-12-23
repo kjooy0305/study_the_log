@@ -197,7 +197,7 @@ RULES = [
     ("긴 16진수 값", re.compile(r"(?<![A-Za-z0-9])[0-9a-fA-F]{32,}(?![A-Za-z0-9])"), None),
     ("긴 무작위 값", re.compile(r"(?<![A-Za-z0-9_\-/.])[A-Za-z0-9_\-]{28,}(?![A-Za-z0-9_\-])"),
      lambda m: MASK if _mixed(m.group(0)) else m.group(0)),
-    ("학번·8자리 번호", re.compile(r"(?<![A-Za-z0-9.\-_/])(?:1[5-9]|2[0-6])\d{6}(?![A-Za-z0-9])"),
+    ("학번·8자리 번호", re.compile(r"(?<![A-Za-z0-9.\-_/])(?:1[5-9]|2[0-6])\d{6}(?![A-Za-z0-9])(?!-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})"),  # 세션 ID(UUID) 앞 8자리는 제외
      lambda m: m.group(0) if (_valid_date8(m.group(0)) or m.group(0) in KEEP_NUMBERS) else MASK),
     ("IP 주소", re.compile(r"(?<![\d.vV])\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}(?![\d.])"),
      lambda m: m.group(0) if _private_ip(m.group(0)) else MASK),
